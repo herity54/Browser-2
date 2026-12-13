@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract MyBrowser_v19.zip
+      - name: Extract MyBrowser_v20.zip
         run: |
           mkdir -p extracted
-          unzip -o MyBrowser_v19.zip -d extracted
+          unzip -o MyBrowser_v20.zip -d extracted
           PROJECT_DIR=$(dirname "$(find extracted -name 'settings.gradle.kts' | head -n 1)")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
@@ -37,5 +37,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MyBrowser-v19-debug-apk
+          name: MyBrowser-v20-debug-apk
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
